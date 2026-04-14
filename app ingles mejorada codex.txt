@@ -1,0 +1,727 @@
+APP INGLES reciclando lo bueno de la página kpop hecha anteriormente
+
+) La receta ganadora real
+La fórmula buena no fue “hacer ejercicios”.
+La fórmula buena fue:
+fantasía visual + identidad fuerte + interacción fácil + repetición corta + recompensa explosiva + progreso visible + personalización + misión concreta
+Eso fue lo que realmente funcionó.
+A. Tenía una identidad visual fuerte
+La app no se veía escolar.
+Se veía como un evento.
+Tenía una paleta muy marcada: violeta, fucsia, rosa, cian, dorado, fondos oscuros, texto brillante, sombras neon, glow, gradientes, brillos y una sensación constante de escenario pop. Eso no era un adorno menor; eso era parte de la motivación. El CSS lo deja clarísimo desde los tokens de color y las decisiones de layout y efectos: --violet, --pink, --cyan, --gold, --white, fondos oscuros, tipografía display, overlays, glow, noise, estrellas y scanlines. 
+Lección a copiar: la nueva app no debe parecer una ficha de estudio. Debe parecer una mini experiencia especial hecha para Olivia.
+B. Tenía teatralidad
+La app no solo mostraba contenido.
+Lo presentaba.
+Había landing, selección, entrada de personaje, panel lateral, progresión, barras, efectos al responder, overlays, toasts, confeti, sonido y hasta un reproductor musical local con varias pistas MP3 y controles de play/anterior/siguiente. No era un “ejercicio”. Era un “show”. 
+Lección a copiar: la prueba de familia en inglés tiene que sentirse como un pequeño show de Olivia, no como una tarea.
+C. Era extremadamente simple de usar
+Aunque visualmente cargada, la lógica central era muy directa:
+•	entrar, 
+•	poner nombre, 
+•	elegir personaje, 
+•	jugar, 
+•	recibir recompensa, 
+•	repetir. 
+No había menús complejos ni configuración innecesaria. Y el nombre se guardaba para que la experiencia se sintiera propia. El nombre además se usaba en el marquee y en mensajes personalizados. 
+Lección a copiar: la nueva app debe tener muy pocas decisiones. Una niña de seis años no puede gastar energía entendiendo la interfaz.
+D. Había vínculo emocional
+La app no era anónima. Tenía heroínas, frases, nombre de jugador, tonos de acompañamiento, visualidad consistente y mensajes de apoyo. Además, la selección del personaje disparaba zoom, explosión visual, confeti, toast y entrada épica. Eso es muy potente para instalar apego. 
+Lección a copiar: ahora el vínculo no tiene que ser con “guerreras”, sino con su familia real. Esa va a ser incluso más poderosa.
+E. La respuesta correcta era celebrada de forma exagerada
+Eso es clave.
+El sistema no decía solamente “bien”.
+Disparaba:
+•	sonido, 
+•	burst, 
+•	hero impact, 
+•	flash, 
+•	confeti, 
+•	combo concert, 
+•	toast, 
+•	stickers, 
+•	overlays de victoria. 
+Todo eso existe en la app y forma parte de su motor emocional. 
+Lección a copiar: en la nueva app, cada acierto importante debe sentirse como “¡sí, Olivia, lo lograste!”.
+F. Tenía persistencia suficiente, no perfecta
+La app guardaba nombre y cierta continuidad de héroe/progreso usando localStorage y sessionStorage. No era arquitectura empresarial. Era lo justo para que la sesión sobreviviera razonablemente y permitiera continuar si convenía. 
+Lección a copiar: no sobrepensar persistencia. Basta con que recuerde nombre, avance simple y selección si eso ayuda.
+G. Era desechable, y eso era una virtud
+Este punto es importante.
+La app no estaba hecha para durar dos años.
+Estaba hecha para una misión concreta.
+Eso permitió ser directa, exagerada, artesanal y práctica. Y eso, en este caso, fue una fortaleza.
+Lección a copiar: la nueva app debe aceptar desde su diseño que su vida útil es corta. Eso libera decisiones.
+________________________________________
+2) Qué copiar sin vergüenza
+Ahora te lo pongo sin filtro: qué sí hay que copiar y qué no importa si queda “desordenado”.
+Sí copiar
+Copia esto casi tal cual como filosofía:
+1. Un solo archivo HTML
+Hazlo en un único index.html con CSS y JS integrados.
+¿Por qué?
+Porque es rápido, fácil de iterar, fácil de subir, fácil de probar y suficiente para una app efímera.
+2. Estado global simple
+Usa un objeto global tipo:
+const APP = {
+  screen: 'landing',
+  playerName: '',
+  selectedTheme: null,
+  score: 0,
+  stars: 0,
+  correctCount: 0,
+  wrongCount: 0,
+  completedCount: 0,
+  currentQuestion: null,
+  questionQueue: [],
+  familyMembers: [],
+  mode: 'practice',
+};
+No hay problema en que sea artesanal.
+De hecho, en este contexto ayuda.
+3. Render por pantallas
+Haz funciones como:
+•	renderLanding() 
+•	renderThemeSelect() o renderFamilyIntro() 
+•	renderGame() 
+•	renderVictory() 
+Y cambia pantalla completa desde JS.
+Esto ya funcionó bien en la lógica anterior. 
+4. Colores intensos
+Usa mucho rosa, fucsia, violeta, lila, blanco brillante, pequeños acentos dorados y toques cyan solo si ayudan.
+La nueva app no debe ser sobria.
+Debe ser dulce, brillante y especial.
+5. Animaciones todo el tiempo
+No te contengas demasiado. Que haya:
+•	glow constante, 
+•	estrellas, 
+•	partículas suaves, 
+•	botones que palpitan, 
+•	cartas que flotan, 
+•	imágenes con leve movimiento, 
+•	fondos con gradientes vivos, 
+•	pequeños destellos. 
+La app anterior usaba muchísimo eso y era parte del imán. 
+6. Música o ambiente
+Idealmente agrega una pista suave, tierna, pop o mágica, con botón de play/pause.
+No tiene que ser obligatorio, pero sí disponible.
+La música ayuda a que la experiencia se sienta más “especial”.
+7. Sonidos cortos de recompensa
+Cada respuesta correcta debe tener un pequeño sonido bonito.
+Cada error puede tener uno suave, nunca feo ni castigador.
+La app anterior ya integraba correct, error y win como audios simples. 
+8. Toasters, popups y celebraciones
+Esto es vital.
+Cuando acierta:
+•	popup bonito, 
+•	mini explosión visual, 
+•	estrellas, 
+•	sticker flotante, 
+•	frase positiva. 
+Cuando completa una ronda:
+•	overlay de victoria, 
+•	mensaje gigante, 
+•	brillo, 
+•	confeti, 
+•	recuento de aciertos. 
+9. Personalización con el nombre
+Siempre usar el nombre de Olivia dentro de la experiencia.
+Eso aumenta el vínculo.
+10. Imágenes reales de la familia
+Este es el corazón del nuevo proyecto.
+La app debe usar las fotos reales de:
+•	papá, 
+•	mamá, 
+•	hermana/hermano si aplica, 
+•	abuela, 
+•	abuelo, 
+•	tatas, 
+•	tíos, 
+•	tías, 
+•	primos, 
+•	mascotas. 
+Eso hará que el estudio sea mucho más potente que cualquier personaje ficticio.
+________________________________________
+No importa si queda “desordenado”
+No te preocupes si:
+•	hay bastante innerHTML, 
+•	el CSS es largo, 
+•	el JS está todo en el mismo archivo, 
+•	hay funciones globales, 
+•	el estado está concentrado, 
+•	los efectos están medio mezclados con la lógica. 
+Mientras:
+•	funcione, 
+•	sea estable, 
+•	se vea bonito, 
+•	y le guste a Olivia, 
+está bien.
+No estamos construyendo una librería.
+Estamos construyendo una herramienta concreta para ganar una prueba.
+________________________________________
+3) Qué debe cambiar para la nueva app
+No se trata de clonar la app anterior.
+Se trata de trasladar su receta al nuevo contenido.
+Ahora la misión es:
+estudiar vocabulario de la familia en inglés
+Entonces la app nueva debe girar completamente en torno a eso.
+El foco temático debe ser este
+Palabras y relaciones familiares, por ejemplo:
+•	father / dad 
+•	mother / mom 
+•	brother 
+•	sister 
+•	grandmother / grandma 
+•	grandfather / grandpa 
+•	uncle 
+•	aunt 
+•	cousin 
+•	dog 
+•	cat 
+•	pet 
+Y si quieres, una segunda capa con:
+•	this is my mother 
+•	he is my uncle 
+•	she is my grandmother 
+•	they are my cousins 
+Pero no te disperses.
+La primera meta es que reconozca bien las palabras base.
+La estructura emocional sí debe parecerse
+La app nueva debe conservar:
+•	entrada épica, 
+•	estética fuerte, 
+•	muchos colores, 
+•	pantalla de selección o bienvenida, 
+•	progreso visible, 
+•	recompensas exageradas, 
+•	sesiones cortas, 
+•	ejercicios pequeños y repetibles. 
+________________________________________
+4) Propuesta concreta de estructura para la nueva app
+Te propongo esta estructura porque es la traducción más fiel de la metodología anterior.
+Pantalla 1: bienvenida mágica
+Debe mostrar:
+•	nombre de la app, 
+•	subtítulo tipo “Family English Show” o “Olivia’s Family English Star”, 
+•	input para el nombre, 
+•	botón grande brillante “START”, 
+•	música opcional, 
+•	fondo con estrellas y corazones sutiles. 
+No debe haber mucho texto.
+Pantalla 2: presentación del árbol familiar
+No un árbol genealógico técnico tipo diagrama seco.
+Más bien un mapa familiar interactivo bonito.
+Que se vea:
+•	arriba los abuelos, 
+•	al medio mamá y papá, 
+•	al lado tíos/tías si corresponde, 
+•	abajo Olivia y quizá primos o mascotas. 
+Cada foto debe tener marco bonito, glow, leve hover y nombre visible.
+Cuando se toca una foto, debe sonar el término en inglés o aparecer como carta.
+Ejemplo:
+•	foto de mamá 
+•	aparece “MOTHER” 
+•	voz opcional pronunciando “mother” 
+•	mini brillo 
+Pantalla 3: modo práctica
+Acá empieza la repetición disfrazada.
+Tipos de ejercicio recomendados:
+modo A: aparece una foto y debe elegir la palabra correcta
+Ejemplo:
+aparece la foto de la tía Bárbara
+opciones:
+•	aunt 
+•	grandmother 
+•	sister 
+modo B: aparece una palabra y debe tocar a la persona correcta
+Ejemplo:
+“TOUCH THE GRANDFATHER”
+modo C: memoria simple
+Carta con foto / carta con palabra en inglés
+modo D: verdadero o falso
+Aparece una foto y un texto:
+“This is Olivia’s mother.”
+Botones:
+•	TRUE 
+•	FALSE 
+modo E: escucha y elige
+Usar speechSynthesis del navegador para decir:
+“uncle”
+Y Olivia debe tocar la foto correcta.
+modo F: completar mini frase
+Con ayuda visual:
+“She is my ______.”
+Opciones: mother / uncle / dog
+No pongas demasiados modos a la vez.
+Con 3 o 4 bien hechos basta.
+Pantalla 4: victoria / show final
+Al completar la tanda:
+•	confeti, 
+•	música de victoria, 
+•	mensaje gigante, 
+•	estrellas, 
+•	sticker flotante, 
+•	“You did amazing, Olivia!” 
+•	resumen: 
+o	aciertos, 
+o	estrellas, 
+o	palabras dominadas. 
+Y botón:
+•	play again 
+•	practice hard words 
+________________________________________
+5) Cómo debe sentirse visualmente
+Esto es importante porque Codex suele tender a hacer cosas muy limpias o muy genéricas si no le ordenas bien.
+La app no debe verse “educational corporate”.
+Debe verse:
+•	tierna, 
+•	pop, 
+•	fucsia, 
+•	brillante, 
+•	mágica, 
+•	muy visual, 
+•	femenina sin caer en bebé, 
+•	divertida, 
+•	con energía de espectáculo infantil-premium. 
+Paleta sugerida
+Base:
+•	fucsia intenso 
+•	rosa chicle 
+•	rosa pastel brillante 
+•	violeta profundo 
+•	lavanda 
+•	blanco cálido 
+•	toques dorados 
+•	opcional acento cyan muy puntual 
+Fondos:
+•	gradientes oscuros con neón
+o 
+•	gradientes rosados/lilas con profundidad 
+Tipografía
+Usar una tipografía display bonita para títulos y una sans redondeada para cuerpos.
+Títulos grandes, brillantes y con sombra suave.
+Elementos visuales obligatorios
+•	glow 
+•	bordes redondeados 
+•	brillos 
+•	tarjetas flotantes 
+•	botones grandes 
+•	estrellas 
+•	corazones discretos 
+•	sparkles 
+•	popups con blur 
+•	motion sutil constante 
+________________________________________
+6) Qué no debe hacer la nueva app
+Esto también es clave.
+No debe:
+•	llenarse de texto largo, 
+•	tener instrucciones escolares duras, 
+•	parecer presentación PowerPoint, 
+•	usar negro plano seco, 
+•	ser minimalista, 
+•	castigar los errores, 
+•	tener navegación enredada, 
+•	requerir leer demasiado, 
+•	depender de precisión fina del mouse. 
+Debe ser:
+grande, claro, brillante, intuitivo y rápido.
+________________________________________
+7) Qué sí debe tolerar Codex como “desorden útil”
+Quiero ser explícito porque esto es parte de tu intención.
+En el prompt para Codex hay que decirle algo así:
+•	acepta una arquitectura artesanal, 
+•	acepta un solo archivo, 
+•	acepta estado global, 
+•	acepta funciones directas, 
+•	acepta lógica imperativa, 
+•	acepta repetir patrones si eso acelera, 
+•	prioriza experiencia y velocidad de construcción por sobre elegancia técnica. 
+Porque si no, Codex te puede intentar “mejorar” el proyecto hacia algo demasiado abstracto o frío.
+________________________________________
+8) Prompt maestro para pegar en Codex
+Ahora sí.
+Esto es lo que puedes copiar casi directo.
+Quiero que construyas una aplicación web educativa de una sola página, en un único archivo index.html, con HTML, CSS y JavaScript integrados en el mismo archivo.
+
+IMPORTANTE:
+No quiero una arquitectura sofisticada ni una app empresarial.
+Quiero una app artesanal, directa, visual, emocional, rápida de construir y altamente efectiva para una niña de 6 años.
+Puede ser desordenada internamente si eso ayuda a avanzar rápido, siempre que funcione bien y se vea espectacular.
+Acepto perfectamente estado global, render por innerHTML, funciones directas y lógica imperativa.
+Prioriza impacto, claridad, emoción y usabilidad por sobre elegancia técnica.
+
+OBJETIVO DE LA APP
+La app es para ayudar a una niña llamada Olivia a estudiar para una prueba de inglés sobre la familia.
+La app debe hacer que estudiar se sienta como jugar.
+Debe ser tan atractiva que quiera abrirla muchas veces.
+No debe parecer tarea escolar aburrida.
+Debe parecer una mini experiencia mágica, pop, tierna y brillante.
+
+INSPIRACIÓN FUNCIONAL
+La referencia es una app anterior que funcionó extremadamente bien porque mezclaba:
+- identidad visual fuerte
+- colores intensos
+- música
+- pantallas tipo show
+- progresión visible
+- recompensas exageradas
+- popups
+- celebraciones
+- interacción simple
+- repetición disfrazada de juego
+
+Quiero replicar esa receta emocional y visual, pero ahora aplicada al tema FAMILY IN ENGLISH.
+
+ESTILO GENERAL
+La app debe tener una estética:
+- muy visual
+- muy femenina / tierna / brillante
+- rosa, fucsia, violeta, lavanda, blanco brillante
+- con pequeños toques dorados
+- opcionalmente detalles cyan solo si ayudan
+- nada sobrio
+- nada minimalista
+- nada corporativo
+- nada negro seco como color dominante
+
+La app debe sentirse:
+- mágica
+- pop
+- bonita
+- luminosa
+- especial
+- memorable
+- como una mini fantasía interactiva hecha especialmente para Olivia
+
+DISEÑO VISUAL
+Quiero:
+- fondos con gradientes ricos
+- orbes suaves o brillos de fondo
+- partículas o sparkles sutiles
+- glow
+- botones grandes y brillantes
+- bordes redondeados
+- tarjetas con sombras suaves
+- estrellas, destellos o corazones sutiles
+- overlays bonitos
+- popups con blur
+- animaciones suaves constantes
+- un look muy llamativo y emocional
+
+TIPOGRAFÍA
+Usa una tipografía display bonita para títulos y una sans clara y redondeada para textos y botones.
+Los títulos deben ser grandes, con brillo o sombra suave.
+El texto debe ser corto y legible.
+
+USABILIDAD INFANTIL
+La niña tiene 6 años.
+Por eso:
+- usar muy poco texto
+- botones grandes
+- opciones claras
+- interacción obvia
+- máximo 3 opciones por pregunta cuando corresponda
+- no saturar con instrucciones largas
+- todo debe ser entendible visualmente
+- no depender de scroll
+- todo debe vivir dentro de la pantalla
+- no exigir lectura compleja
+
+ESTRUCTURA GENERAL DE LA APP
+La app debe tener varias pantallas renderizadas dentro del mismo index.html:
+
+1. PANTALLA DE BIENVENIDA
+- Título brillante de la app
+- Subtítulo corto tipo show o juego
+- Input para escribir el nombre
+- Botón grande para comenzar
+- Fondo bonito con efectos
+- Música opcional que pueda activarse o pausarse
+- Debe sentirse como entrar a un pequeño espectáculo
+
+2. PANTALLA DE FAMILIA / MAPA FAMILIAR
+- Mostrar las fotos reales de la familia en una composición bonita tipo árbol o mapa familiar
+- No quiero un árbol genealógico técnico seco
+- Quiero algo visual, amigable e interactivo
+- Cada persona debe estar en una tarjeta bonita con su foto, nombre y un marco con glow
+- Al tocar una persona puede aparecer su palabra en inglés o sonar su pronunciación
+- Esta pantalla debe ayudar a familiarizarse antes del juego
+
+3. PANTALLA DE JUEGO / PRÁCTICA
+- Aquí vive el juego principal
+- Debe tener panel central claro
+- Debe tener algún indicador de progreso
+- Debe tener estrellas o puntos
+- Debe tener feedback visual fuerte cuando responde
+- Debe tener interfaz muy clara
+
+4. PANTALLA DE VICTORIA
+- Confetti
+- Glow
+- Mensaje gigante de felicitación
+- Resumen de aciertos
+- Estrellas
+- Botón para volver a jugar
+- Botón para practicar de nuevo
+- Debe sentirse realmente celebratoria
+
+CONTENIDO PEDAGÓGICO
+El tema es FAMILY MEMBERS IN ENGLISH.
+
+La app debe trabajar con estas palabras base, ajustables desde un arreglo JS:
+- father / dad
+- mother / mom
+- brother
+- sister
+- grandmother / grandma
+- grandfather / grandpa
+- uncle
+- aunt
+- cousin
+- dog
+- cat
+- pet
+
+Diseña el código para que sea fácil reemplazar o editar los miembros de la familia desde un arreglo de objetos tipo:
+{
+  id: 'mama',
+  name: 'Mamá',
+  english: 'mother',
+  altEnglish: 'mom',
+  roleGroup: 'parents',
+  image: 'assets/mama.png'
+}
+
+Debe existir un array editable de familyMembers donde luego yo pueda cambiar nombres, relaciones y rutas de imágenes sin romper la app.
+
+MODOS DE JUEGO
+Quiero varios minijuegos simples y bonitos.
+No demasiados, pero sí variados.
+Implementa al menos 4.
+
+Modo 1: FOTO -> ELEGIR PALABRA
+- Mostrar una foto de un familiar
+- Mostrar 3 opciones grandes
+- Olivia debe tocar la palabra correcta en inglés
+- Ejemplo: aparece la foto de una tía y las opciones son aunt / sister / grandma
+
+Modo 2: PALABRA -> ELEGIR PERSONA
+- Mostrar una palabra en inglés
+- Mostrar 3 fotos o más
+- Olivia debe tocar la persona correcta
+- Ejemplo: “TOUCH THE GRANDFATHER”
+
+Modo 3: TRUE / FALSE
+- Mostrar foto + frase simple
+- Ejemplo: “This is Olivia’s mother.”
+- Botones TRUE y FALSE
+- Muy simple y rápido
+
+Modo 4: MEMORIA LIVIANA
+- Cartas con fotos y cartas con palabras
+- Debe encontrar las parejas correctas
+- No hacerlo demasiado complejo
+- Pocas cartas
+- Mucho feedback visual bonito
+
+Modo 5 opcional si queda bien: ESCUCHA Y ELIGE
+- Usar speechSynthesis del navegador para pronunciar una palabra en inglés
+- Olivia debe tocar la foto correcta
+- Agregar un botón para volver a escuchar la palabra
+
+Modo 6 opcional si queda bien: COMPLETAR FRASE
+- Ejemplo: “She is my ____.”
+- Mostrar 3 opciones grandes
+- Siempre muy visual y muy simple
+
+PROGRESIÓN
+No quiero una progresión complicada.
+Quiero una progresión de sesión corta y clara.
+
+Por ejemplo:
+- 10 preguntas por ronda
+- barra de progreso
+- contador de estrellas
+- contador de aciertos
+- mensaje positivo frecuente
+
+La sensación debe ser:
+“estoy avanzando”, “me está yendo bien”, “quiero seguir”.
+
+FEEDBACK Y RECOMPENSAS
+Esto es clave.
+Cuando acierta, la app debe celebrarlo de forma exagerada y encantadora.
+Debe haber combinaciones de:
+- sonido de acierto
+- brillo
+- mini burst
+- estrellas
+- sticker o popup flotante
+- mensaje tipo “Amazing!”, “Great job!”, “You got it!”
+- animación de la tarjeta correcta
+- pequeña vibración visual o punch
+
+Cuando falla:
+- sonido suave, no agresivo
+- pequeña vibración
+- mensaje amable tipo “Let’s try again”
+- no castigar
+- no apagar la energía de la experiencia
+
+Cuando completa una ronda:
+- pantalla grande de victoria
+- confetti
+- mensaje gigante personalizado con el nombre Olivia
+- resumen bonito de progreso
+- estrellas grandes
+- celebración visual importante
+
+MÚSICA Y SONIDO
+Quiero que la app soporte:
+- música de fondo opcional
+- botón play/pause
+- volumen moderado
+- efectos de sonido cortos para:
+  - acierto
+  - error suave
+  - victoria
+- la música debe aportar ambiente, no molestar
+
+PERSONALIZACIÓN
+La app debe permitir poner el nombre del jugador en la pantalla inicial.
+Luego debe usar ese nombre en distintos lugares:
+- mensajes de bienvenida
+- textos de felicitación
+- pantalla final
+- mensajes intermedios
+
+Guardar el nombre con localStorage.
+
+PERSISTENCIA
+No necesito algo sofisticado.
+Solo algo útil.
+Guardar con localStorage o sessionStorage:
+- nombre
+- estrellas
+- último modo
+- avance simple de sesión si es fácil
+
+No sobreingenierizar esto.
+
+ARQUITECTURA TÉCNICA
+Reitero:
+- un solo archivo index.html
+- CSS dentro del archivo
+- JS dentro del archivo
+- sin frameworks
+- sin build step
+- sin dependencias pesadas
+- sin modularización innecesaria
+
+Sí acepto:
+- objeto APP global
+- funciones tipo renderLanding, renderMap, renderGame, renderVictory
+- uso de innerHTML
+- funciones globales para eventos
+- arrays simples para datos
+- enfoque directo y artesanal
+
+La prioridad es que funcione bien y se vea precioso.
+
+DATOS DE LA FAMILIA
+Deja preparado un arreglo editable con ejemplos para que después yo pueda cambiar las rutas a las fotos reales.
+Algo tipo:
+const FAMILY_MEMBERS = [
+  { id:'mom', name:'Mamá', english:'mother', altEnglish:'mom', image:'assets/mom.jpg', color:'#ff4db8' },
+  { id:'dad', name:'Papá', english:'father', altEnglish:'dad', image:'assets/dad.jpg', color:'#b388ff' },
+  { id:'grandma1', name:'Abuela', english:'grandmother', altEnglish:'grandma', image:'assets/grandma.jpg', color:'#ff85c2' },
+  ...
+];
+
+Que la app pueda funcionar aunque alguna imagen falle, mostrando un fallback bonito.
+
+ACCESIBILIDAD PRÁCTICA
+No hace falta una accesibilidad perfecta enterprise, pero sí:
+- botones grandes
+- foco visible
+- textos claros
+- contraste suficiente
+- buena experiencia táctil
+- nada pequeño
+- nada apretado
+
+RESPONSIVE
+Debe verse bien sobre todo en notebook y tablet.
+También debe tolerar móvil si se abre ahí.
+Usa clamp() y tamaños fluidos.
+Evita layouts quebradizos.
+
+TONO DE LOS MENSAJES
+Todo el tono debe ser:
+- positivo
+- cariñoso
+- celebratorio
+- simple
+- muy corto
+- en inglés cuando tenga sentido para reforzar
+- en español solo si ayuda a la claridad estructural
+
+Por ejemplo:
+- “Let’s play!”
+- “You did it!”
+- “Amazing, Olivia!”
+- “Touch the mother”
+- “Great job!”
+- “Try again!”
+
+DETALLES VISUALES IMPORTANTES
+Quiero que agregues detalles que hagan sentir la app viva:
+- destellos suaves
+- partículas lentas de fondo
+- botones con brillo en hover/tap
+- tarjetas con elevación
+- popups con blur
+- animaciones de entrada de pantallas
+- animaciones suaves de fotos
+- marcos bonitos para las fotos familiares
+- una sensación de mini show o mini concierto tierno
+
+IMPORTANTE SOBRE EL ESTILO DE CODIFICACIÓN
+No intentes convertir esto en una app limpia de portafolio técnico.
+Hazla efectiva.
+Hazla juguetona.
+Hazla emocional.
+Hazla muy visual.
+Hazla intensa.
+Hazla adorable.
+Hazla pegajosa.
+Hazla corta de entender.
+Hazla fácil de usar para una niña.
+
+La app tiene una única misión:
+hacer que Olivia estudie la familia en inglés muchas veces porque le encanta abrirla.
+
+ENTREGABLE
+Devuélveme un único archivo index.html completamente funcional, con:
+- HTML
+- CSS
+- JS
+- estructura de datos editable
+- minijuegos funcionando
+- pantallas
+- sonidos preparados
+- placeholders claros para imágenes y audio
+- una experiencia muy visual, muy rosa/fucsia/violeta y muy bien presentada
+
+No me des una explicación larga.
+Entrégame directamente el código completo del index.html.
+
+9) Recomendación final, bien práctica
+Cuando lo pegues en Codex, yo haría esto:
+Primero le pegas ese prompt completo.
+Después, en un segundo mensaje, le agregas una instrucción corta y dura como esta:
+Recuerda: no quiero una app sobria ni limpia ni genérica. 
+Quiero una app exageradamente bonita, emocional, rosa/fucsia/violeta, con popups, música, glow, estrellas, confetti y microcelebraciones. 
+Es una app desechable pero muy efectiva para una niña de 6 años. 
+Prioriza enganche y belleza sobre elegancia técnica.

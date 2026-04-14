@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olivia's Family English Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Chewy&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #43104e;
+      --bg-berry: #6f1a73;
+      --bg-plum: #2a1033;
+      --pink-hot: #ff3fa5;
+      --pink-candy: #ff78c5;
+      --pink-soft: #ffd6ef;
+      --violet-bright: #9d62ff;
+      --lavender: #d7b7ff;
+      --gold: #ffd86f;
+      --pearl: #fff7fe;
+      --cyan-spark: #79f1ff;
+      --shadow-xl: 0 30px 80px rgba(54, 8, 69, 0.4);
+      --shadow-card: 0 18px 45px rgba(70, 12, 87, 0.28);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --panel: rgba(108, 29, 110, 0.62);
+      --panel-strong: rgba(73, 16, 94, 0.78);
+      --border: rgba(255, 255, 255, 0.24);
+      --success: #66f7af;
+      --danger: #ff97b6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+      font-family: "Baloo 2", "Trebuchet MS", sans-serif;
+      color: var(--pearl);
+      background:
+        linear-gradient(140deg, rgba(255, 100, 185, 0.18), rgba(91, 38, 155, 0.4)),
+        url("wallpaper01.png") center/cover fixed no-repeat;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.28), transparent 18%),
+        radial-gradient(circle at 78% 24%, rgba(255, 147, 215, 0.36), transparent 16%),
+        radial-gradient(circle at 32% 82%, rgba(121, 241, 255, 0.14), transparent 14%),
+        linear-gradient(180deg, rgba(101, 10, 102, 0.32), rgba(41, 7, 43, 0.65));
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 207, 243, 0.7) 0 1px, transparent 1.1px),
+        radial-gradient(circle, rgba(255, 216, 111, 0.5) 0 1.3px, transparent 1.5px);
+      background-size: 150px 150px, 210px 210px, 280px 280px;
+      background-position: 0 0, 40px 90px, 80px 20px;
+      animation: twinkleShift 28s linear infinite;
+      opacity: 0.48;
+    }
+
+    button,
+    input { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: clamp(12px, 2vw, 20px);
+      display: grid;
+      place-items: center;
+    }
+
+    .stage {
+      position: relative;
+      width: min(1380px, 100%);
+      height: min(860px, calc(100vh - 24px));
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: var(--shadow-xl);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 30%),
+        linear-gradient(145deg, rgba(97, 14, 113, 0.92), rgba(50, 8, 73, 0.86));
+      backdrop-filter: blur(18px);
+      isolation: isolate;
+    }
+
+    .stage::before,
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .stage::before {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.2), transparent 18%),
+        radial-gradient(circle at 88% 16%, rgba(255, 216, 111, 0.24), transparent 14%),
+        radial-gradient(circle at 50% 100%, rgba(255, 63, 165, 0.24), transparent 32%);
+      opacity: 0.85;
+    }
+
+    .stage::after {
+      background:
+        linear-gradient(transparent 0%, rgba(255, 255, 255, 0.045) 50%, transparent 100%);
+      background-size: 100% 8px;
+      mix-blend-mode: soft-light;
+      opacity: 0.4;
+    }
+
+    .sparkle-layer,
+    .sticker-layer,
+    .burst-layer,
+    .toast-layer,
+    .cursor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 76px clamp(18px, 2.5vw, 32px) clamp(18px, 2.5vw, 32px);
+      display: grid;
+      grid-template-rows: 1fr;
+      animation: screenIn 0.55s ease;
+    }
+
+    /* ── PERMANENT TOP BANNER ─────────────────────────────── */
+    .top-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      height: 66px;
+      padding: 0 clamp(14px, 2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg,
+        rgba(43, 7, 57, 0.92) 0%,
+        rgba(43, 7, 57, 0.7) 80%,
+        transparent 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .banner-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .banner-brand .b-star {
+      font-size: 1.4rem;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(255, 216, 111, 0.6));
+    }
+
+    .banner-brand strong {
+      display: block;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      color: #fffdf7;
+      text-shadow: 0 0 14px rgba(255, 183, 228, 0.5);
+      line-height: 1;
+    }
+
+    .banner-brand span {
+      display: block;
+      font-size: 0.8rem;
+      color: rgba(255, 246, 252, 0.78);
+    }
+
+    .banner-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    /* keep old classes for compatibility */
+    .topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .app-banner {
+      display: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 28px rgba(39, 3, 47, 0.24);
+    }
+
+    .topbar.landing-topbar {
+      justify-content: flex-end;
+    }
+
+    .brand strong {
+      display: block;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      letter-spacing: 0.02em;
+      color: #fffdf7;
+      text-shadow: 0 0 18px rgba(255, 183, 228, 0.64);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(255, 246, 252, 0.9);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill,
+    .tiny-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(255, 76, 176, 0.85), rgba(116, 45, 163, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fffef9;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, border-color 180ms ease;
+    }
+
+    .tiny-pill:hover {
+      background: linear-gradient(135deg, rgba(255, 100, 190, 0.95), rgba(140, 60, 180, 0.95));
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(255, 53, 159, 0.4);
+    }
+
+    .pill {
+      min-height: 52px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .choice-btn,
+    .photo-choice,
+    .memory-card,
+    .map-card,
+    .icon-btn {
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, border-color 180ms ease;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .choice-btn:hover,
+    .photo-choice:hover,
+    .memory-card:hover,
+    .map-card:hover,
+    .icon-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 20px 42px rgba(255, 38, 141, 0.26);
+      filter: brightness(1.04);
+    }
+
+    .primary-btn:focus-visible,
+    .secondary-btn:focus-visible,
+    .choice-btn:focus-visible,
+    .photo-choice:focus-visible,
+    .memory-card:focus-visible,
+    .icon-btn:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(121, 241, 255, 0.82);
+      outline-offset: 3px;
+    }
+
+    .primary-btn {
+      min-height: 68px;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffde78, #ff7dbe 42%, #a763ff 100%);
+      color: #551246;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 18px 36px rgba(255, 49, 148, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .secondary-btn,
+    .icon-btn {
+      min-height: 56px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--pearl);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .screen-grid {
+      position: relative;
+      z-index: 2;
+      min-height: 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .landing-grid { grid-template-columns: 1.08fr 0.92fr; align-items: stretch; }
+
+    .hero-card,
+    .panel-card,
+    .side-card,
+    .victory-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: clamp(24px, 3vw, 40px);
+      display: grid;
+      align-content: center;
+      gap: 20px;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.06), transparent 36%),
+        radial-gradient(circle at 70% 20%, rgba(121, 241, 255, 0.16), transparent 18%),
+        radial-gradient(circle at 35% 90%, rgba(255, 221, 142, 0.2), transparent 20%);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(2.7rem, 6vw, 5.9rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 20px rgba(255, 130, 200, 0.38), 0 8px 34px rgba(58, 9, 70, 0.45);
+    }
+
+    .hero-title .accent { color: var(--gold); }
+
+    .hero-copy {
+      max-width: 640px;
+      margin: 0;
+      font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+      line-height: 1.34;
+      color: rgba(255, 247, 254, 0.92);
+    }
+
+    .feature-row,
+    .stats-row,
+    .action-row,
+    .feedback-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .landing-badges {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .landing-badge {
+      padding: 14px 14px 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 100px;
+    }
+
+    .landing-badge strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #fffef9;
+    }
+
+    .landing-badge span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.96rem;
+      color: rgba(255, 244, 251, 0.84);
+      line-height: 1.18;
+    }
+
+    .hero-sticker {
+      position: absolute;
+      width: clamp(88px, 12vw, 154px);
+      filter: drop-shadow(0 18px 34px rgba(58, 4, 63, 0.34));
+      animation: stickerFloat 7s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-sticker.one { top: 18px; right: 20px; transform: rotate(10deg); }
+    .hero-sticker.two { bottom: 18px; right: 11%; animation-delay: -2.8s; transform: rotate(-8deg); }
+    .hero-sticker.three { left: 50%; bottom: 10px; width: clamp(72px, 11vw, 120px); animation-delay: -1.5s; }
+
+    .landing-main-kitty {
+      position: absolute;
+      right: clamp(18px, 4vw, 44px);
+      top: clamp(36px, 8vh, 94px);
+      width: clamp(150px, 22vw, 270px);
+      filter: drop-shadow(0 18px 34px rgba(58, 4, 63, 0.34));
+      animation: stickerFloat 7s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .landing-float-sticker {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.96;
+      filter: drop-shadow(0 18px 34px rgba(58, 4, 63, 0.28));
+      animation: stickerScreensaver var(--dur, 18s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .landing-float-sticker.left-top {
+      left: 8%;
+      top: auto;
+      bottom: -7%;
+      width: clamp(72px, 8vw, 118px);
+    }
+
+    .landing-float-sticker.left-bottom {
+      left: 20%;
+      top: auto;
+      bottom: -10%;
+      width: clamp(74px, 8vw, 118px);
+    }
+
+    .landing-float-sticker.bottom-mid {
+      left: 38%;
+      top: auto;
+      bottom: -8%;
+      width: clamp(62px, 7vw, 98px);
+    }
+
+    .landing-float-sticker.top-mid {
+      left: 56%;
+      top: auto;
+      bottom: -11%;
+      width: clamp(62px, 7vw, 96px);
+    }
+
+    .landing-float-sticker.right-top {
+      right: 21%;
+      left: auto;
+      top: auto;
+      bottom: -7%;
+      width: clamp(72px, 8vw, 114px);
+    }
+
+    .landing-float-sticker.right-bottom {
+      right: 10%;
+      left: auto;
+      top: auto;
+      bottom: -10%;
+      width: clamp(78px, 8vw, 122px);
+    }
+
+    .landing-float-sticker.right-mid {
+      right: 2%;
+      left: auto;
+      top: auto;
+      bottom: -6%;
+      width: clamp(54px, 6vw, 84px);
+    }
+
+    .wide-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .stage.magic-cursor-active {
+      cursor: none;
+    }
+
+    .magic-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      z-index: 30;
+      background:
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.68) 28%, rgba(255, 120, 197, 0.5) 48%, transparent 70%);
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.98),
+        0 0 34px rgba(255, 120, 197, 0.7),
+        0 0 56px rgba(121, 241, 255, 0.5);
+    }
+
+    .magic-cursor.visible {
+      opacity: 1;
+    }
+
+    .magic-cursor::before,
+    .magic-cursor::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .magic-cursor::before {
+      width: 2px;
+      height: 34px;
+    }
+
+    .magic-cursor::after {
+      width: 34px;
+      height: 2px;
+    }
+
+    .cursor-trail {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 29;
+      animation: trailFade var(--trailDur, 1100ms) ease-out forwards;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 216, 111, 0.88) 26% 45%, transparent 60%);
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.96),
+        0 0 30px rgba(255, 120, 197, 0.58);
+    }
+
+    .cursor-trail.heart {
+      width: 20px;
+      height: 20px;
+      clip-path: path("M9 16 C-2 9, 1 0, 9 4 C17 0, 20 9, 9 16 Z");
+      background: linear-gradient(135deg, rgba(255, 159, 205, 0.98), rgba(255, 86, 170, 0.82));
+      box-shadow: 0 0 16px rgba(255, 105, 180, 0.62);
+    }
+
+    .cursor-trail.rainbow {
+      width: 22px;
+      height: 22px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.96), transparent 30%),
+        linear-gradient(135deg, rgba(255, 216, 111, 0.95), rgba(255, 120, 197, 0.95), rgba(121, 241, 255, 0.95));
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 92%, 50% 70%, 21% 92%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.98),
+        0 0 30px rgba(121, 241, 255, 0.62);
+    }
+
+    .panel-card {
+      padding: clamp(22px, 2.4vw, 30px);
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .panel-card h2,
+    .section-title,
+    .question-title,
+    .victory-title {
+      margin: 0;
+      font-family: "Chewy", "Georgia", cursive;
+      letter-spacing: 0.02em;
+    }
+
+    .panel-card h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+
+    .panel-card p,
+    .section-copy,
+    .helper-copy {
+      margin: 0;
+      color: rgba(255, 245, 250, 0.9);
+      line-height: 1.25;
+      font-size: 1rem;
+    }
+
+    .name-input {
+      width: 100%;
+      min-height: 68px;
+      padding: 16px 20px;
+      border-radius: 24px;
+      background: rgba(255, 247, 252, 0.95);
+      color: #66134f;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      font-size: 1.18rem;
+      font-weight: 700;
+      box-shadow: inset 0 2px 10px rgba(119, 40, 100, 0.12);
+    }
+
+    .helper-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 247, 252, 0.92);
+      font-weight: 700;
+    }
+
+    /* Full-screen map layout */
+    .map-layout { display: block; min-height: 0; }
+
+    .map-fullscreen {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .constellation-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      isolation: isolate;
+      transform: scale(0.85);
+      transform-origin: center center;
+    }
+
+    .constellation-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 120, 197, 0.18), transparent 28%),
+        radial-gradient(circle at 18% 20%, rgba(255, 216, 111, 0.1), transparent 16%),
+        radial-gradient(circle at 82% 18%, rgba(255, 120, 197, 0.1), transparent 18%),
+        radial-gradient(circle at 52% 82%, rgba(121, 241, 255, 0.1), transparent 18%);
+      pointer-events: none;
+    }
+
+    .constellation-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .constellation-line {
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
+    }
+
+    .constellation-node {
+      width: var(--size, 100px);
+      height: var(--size, 100px);
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+      border: 3px solid rgba(255, 255, 255, 0.42);
+      box-shadow: var(--shadow-card);
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+      z-index: 1;
+    }
+
+    .constellation-node:hover,
+    .constellation-node.active {
+      transform: translate(-50%, -50%) scale(1.28);
+      border-color: rgba(255, 216, 111, 0.8);
+      box-shadow: 0 0 0 4px rgba(255, 216, 111, 0.18), 0 24px 50px rgba(255, 53, 159, 0.4);
+      z-index: 10;
+    }
+
+    .constellation-node img,
+    .constellation-center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Node popup card (shows on hover) ────────────── */
+    .node-popup {
+      position: absolute;
+      bottom: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 140px;
+      padding: 12px 16px;
+      border-radius: 20px;
+      background: rgba(43, 7, 64, 0.94);
+      border: 1px solid rgba(255, 216, 111, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .constellation-node:hover .node-popup,
+    .constellation-node.active .node-popup {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .node-popup-english {
+      display: block;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(255, 216, 111, 0.5);
+      line-height: 1.1;
+    }
+
+    .node-popup-spanish {
+      display: block;
+      font-size: 0.88rem;
+      color: rgba(255, 220, 245, 0.85);
+      margin-top: 3px;
+    }
+
+    .node-popup-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 2px;
+    }
+
+    /* ── Popup position adjustment for nodes near edges ── */
+    .constellation-node.popup-below .node-popup {
+      bottom: auto;
+      top: calc(100% + 14px);
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    .constellation-node.popup-below:hover .node-popup,
+    .constellation-node.popup-below.active .node-popup {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .photo-frame,
+    .mini-photo-frame,
+    .memory-face {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
+    }
+
+    .photo-frame {
+      aspect-ratio: 1 / 1;
+      border: 3px solid rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 0 0 6px rgba(255, 120, 197, 0.12), 0 14px 32px rgba(53, 7, 57, 0.28);
+    }
+
+    .photo-frame img,
+    .mini-photo-frame img,
+    .memory-face img,
+    .victory-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .constellation-center {
+      z-index: 5;
+      width: clamp(130px, 16vw, 200px);
+      height: clamp(130px, 16vw, 200px);
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+      border: 5px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 0 0 8px rgba(255, 120, 197, 0.16), 0 26px 60px rgba(255, 53, 159, 0.38);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      cursor: default;
+    }
+
+    .constellation-core-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin-top: clamp(-130px, -12vw, -118px);
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(43, 7, 64, 0.82);
+      border: 1px solid rgba(255, 216, 111, 0.4);
+      color: var(--gold);
+      font-weight: 800;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    /* legacy - keep for compat */
+    .constellation-node-tag { display: none; }
+
+    .frame-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.5), transparent 20%), linear-gradient(135deg, rgba(255, 130, 200, 0.9), rgba(157, 98, 255, 0.92));
+      color: white;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1rem, 2.3vw, 1.6rem);
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .person-name { display: block; font-size: 1.04rem; line-height: 1.05; }
+
+    .side-card {
+      padding: clamp(18px, 2.2vw, 24px);
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .word-showcase {
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(140deg, rgba(255, 216, 111, 0.16), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      gap: 10px;
+    }
+
+    .word-showcase strong {
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      letter-spacing: 0.03em;
+      color: #fffef9;
+      text-shadow: 0 0 22px rgba(255, 215, 111, 0.42);
+    }
+
+    .word-showcase small {
+      font-size: 1rem;
+      color: rgba(255, 248, 251, 0.9);
+    }
+
+    .game-layout { grid-template-columns: 180px 1fr; min-height: 0; }
+
+    .hud-card,
+    .game-card {
+      min-height: 0;
+      padding: clamp(18px, 2.2vw, 28px);
+      display: grid;
+      gap: 16px;
+    }
+
+    .hud-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      align-content: start;
+    }
+
+    .hud-stack { display: grid; gap: 12px; }
+
+    .hud-stat {
+      padding: 14px 16px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hud-stat strong { display: block; font-size: 1.35rem; color: #fffef9; }
+    .hud-stat span { display: block; color: rgba(255, 245, 251, 0.84); }
+
+    .progress-shell {
+      height: 20px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffde78, #ff7dbe 52%, #79f1ff);
+      box-shadow: 0 0 22px rgba(255, 136, 203, 0.5);
+      transition: width 260ms ease;
+    }
+
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .mode-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 246, 250, 0.92);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .mode-pill.active {
+      background: rgba(255, 216, 111, 0.22);
+      color: #fffaf1;
+      border-color: rgba(255, 216, 111, 0.5);
+    }
+
+    .game-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      grid-template-rows: auto auto 1fr auto;
+    }
+
+    .question-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 0.96;
+      color: #fffdf8;
+      text-shadow: 0 0 18px rgba(255, 145, 207, 0.44);
+    }
+
+    .question-subtitle {
+      margin: 0;
+      color: rgba(255, 248, 252, 0.88);
+      font-size: clamp(1rem, 1.7vw, 1.15rem);
+    }
+
+    .question-area {
+      min-height: 0;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .question-photo {
+      max-width: 360px;
+      width: 100%;
+      justify-self: center;
+      padding: 12px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-card);
+    }
+
+    .question-photo .photo-frame { aspect-ratio: 1 / 1; border-radius: 30px; }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .choice-btn {
+      min-height: 92px;
+      padding: 18px 14px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--pearl);
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-card);
+    }
+
+    .choice-btn.correct,
+    .photo-choice.correct,
+    .memory-card.correct {
+      background: linear-gradient(145deg, rgba(102, 247, 175, 0.34), rgba(255, 255, 255, 0.12));
+      border-color: rgba(102, 247, 175, 0.8);
+    }
+
+    .choice-btn.wrong,
+    .photo-choice.wrong,
+    .memory-card.wrong {
+      background: linear-gradient(145deg, rgba(255, 151, 182, 0.28), rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 151, 182, 0.78);
+      animation: shake 260ms ease;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .photo-choice {
+      padding: 12px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-card);
+      color: var(--pearl);
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-photo-frame {
+      aspect-ratio: 1 / 1;
+      border: 3px solid rgba(255, 255, 255, 0.42);
+    }
+
+    .sentence-card {
+      padding: clamp(18px, 2vw, 24px);
+      border-radius: 28px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      gap: 16px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .sentence-text {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      line-height: 1.05;
+      text-align: center;
+      color: #fffef9;
+    }
+
+    .binary-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .binary-row .choice-btn {
+      min-width: 180px;
+      max-width: 220px;
+      flex: 1 1 180px;
+    }
+
+    .tf-true {
+      background: linear-gradient(135deg, rgba(50, 200, 100, 0.85), rgba(20, 160, 70, 0.9)) !important;
+      border-color: rgba(80, 230, 130, 0.6) !important;
+      color: #fff !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .tf-true:hover {
+      background: linear-gradient(135deg, rgba(60, 220, 115, 0.95), rgba(30, 180, 80, 0.95)) !important;
+      box-shadow: 0 16px 36px rgba(50, 200, 80, 0.4) !important;
+    }
+
+    .tf-false {
+      background: linear-gradient(135deg, rgba(220, 60, 80, 0.85), rgba(180, 30, 50, 0.9)) !important;
+      border-color: rgba(255, 100, 120, 0.6) !important;
+      color: #fff !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .tf-false:hover {
+      background: linear-gradient(135deg, rgba(235, 75, 90, 0.95), rgba(195, 40, 60, 0.95)) !important;
+      box-shadow: 0 16px 36px rgba(220, 50, 70, 0.4) !important;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .memory-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-card);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .memory-card.matched { opacity: 0.88; }
+
+    .memory-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 380ms ease;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .memory-card.revealed .memory-inner,
+    .memory-card.matched .memory-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-front,
+    .memory-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .memory-front {
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.26), transparent 20%), linear-gradient(145deg, rgba(255, 76, 176, 0.9), rgba(116, 45, 163, 0.94));
+      color: #fffdf8;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.3rem, 2vw, 1.85rem);
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.24);
+    }
+
+    .memory-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+      gap: 10px;
+      align-content: center;
+      padding: 0;
+    }
+
+    /* Word cards keep padding */
+    .memory-back:has(.memory-word-only) {
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(116, 45, 163, 0.94), rgba(60, 12, 90, 0.96));
+    }
+
+    /* Legacy memory-face - kept for compat */
+    .memory-face {
+      width: 100%;
+      height: 72%;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .memory-word {
+      font-weight: 800;
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      text-align: center;
+      color: #fffef9;
+    }
+
+    /* New memory card styles - photo fills entire back */
+    .memory-photo-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .memory-photo-fill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Word-only card - big centered word */
+    .memory-word-only {
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      font-weight: 800;
+      text-align: center;
+      color: #fffef9;
+      text-shadow: 0 0 18px rgba(255, 216, 111, 0.5);
+      line-height: 1.1;
+      padding: 8px;
+    }
+
+    .listen-card {
+      padding: clamp(18px, 2vw, 24px);
+      border-radius: 28px;
+      background: linear-gradient(140deg, rgba(121, 241, 255, 0.14), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      gap: 14px;
+    }
+
+    .listen-card > :not(.memory-grid) {
+      justify-self: center;
+    }
+
+    .big-word {
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 0.98;
+      text-align: center;
+      margin: 0;
+    }
+
+    .feedback-banner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 248, 252, 0.92);
+      font-weight: 700;
+    }
+
+    .feedback-banner.success {
+      background: rgba(102, 247, 175, 0.14);
+      border-color: rgba(102, 247, 175, 0.42);
+    }
+
+    .feedback-banner.error {
+      background: rgba(255, 151, 182, 0.14);
+      border-color: rgba(255, 151, 182, 0.42);
+    }
+
+    .victory-layout { grid-template-columns: 0.95fr 1.05fr; align-items: stretch; }
+
+    .victory-card {
+      padding: clamp(24px, 3vw, 34px);
+      display: grid;
+      gap: 18px;
+      align-content: center;
+      position: relative;
+    }
+
+    .victory-title {
+      font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+      line-height: 0.92;
+      text-shadow: 0 0 22px rgba(255, 212, 126, 0.4);
+    }
+
+    .victory-copy {
+      margin: 0;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: rgba(255, 247, 252, 0.92);
+      line-height: 1.28;
+    }
+
+    .victory-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .victory-stat {
+      padding: 14px 14px 12px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    .victory-stat strong { display: block; font-size: 1.5rem; color: #fffef9; }
+    .victory-stat span { color: rgba(255, 244, 251, 0.86); }
+
+    .victory-portrait {
+      position: relative;
+      width: min(360px, 100%);
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.46);
+      box-shadow: var(--shadow-card);
+    }
+
+    .victory-ribbon {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffde78, #ff7dbe);
+      color: #63154d;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 20px rgba(111, 31, 94, 0.2);
+    }
+
+    .mastered-list { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .mastered-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fffef9;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      min-width: min(320px, calc(100% - 36px));
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: rgba(67, 16, 78, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      animation: toastIn 0.35s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .toast strong { display: block; color: #fffef8; font-size: 1.08rem; }
+    .toast span { color: rgba(255, 244, 250, 0.88); }
+
+    .burst {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      opacity: 0;
+      animation: burst 700ms ease-out forwards;
+    }
+
+    .sticker-float {
+      position: absolute;
+      width: clamp(48px, 6vw, 92px);
+      filter: drop-shadow(0 12px 20px rgba(68, 8, 79, 0.3));
+      animation: stickerLaunch 1300ms ease-out forwards;
+    }
+
+    .ambient-sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.82), 0 0 26px rgba(255, 145, 207, 0.52);
+      opacity: 0.8;
+      animation: ambientFloat linear infinite;
+    }
+
+    .ambient-sparkle::before,
+    .ambient-sparkle::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      background: currentColor;
+      border-radius: 999px;
+    }
+
+    .ambient-sparkle::before { width: 2px; height: 18px; background: rgba(255, 255, 255, 0.88); }
+    .ambient-sparkle::after { width: 18px; height: 2px; background: rgba(255, 255, 255, 0.88); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .landing-grid,
+      .map-layout,
+      .game-layout,
+      .victory-layout { grid-template-columns: 1fr; }
+
+      .stage {
+        height: auto;
+        min-height: calc(100vh - 24px);
+      }
+
+      html,
+      body { overflow: auto; }
+
+      .screen { min-height: calc(100vh - 24px); }
+
+      .family-row.top,
+      .family-row.middle,
+      .family-row.bottom,
+      .choices-grid,
+      .photo-grid,
+      .memory-grid,
+      .landing-badges,
+      .victory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 0; }
+      .stage { border-radius: 0; min-height: 100vh; height: auto; }
+      .screen { padding: 80px 16px 16px; }
+      .top-banner { padding: 0 12px; }
+      .banner-brand span { display: none; }
+
+      .family-row.top,
+      .family-row.middle,
+      .family-row.bottom,
+      .choices-grid,
+      .photo-grid,
+      .memory-grid,
+      .landing-badges,
+      .victory-stats { grid-template-columns: 1fr; }
+
+      .binary-row .choice-btn { max-width: none; }
+
+      .toast {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+      }
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes twinkleShift {
+      from { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes burst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.8); }
+    }
+
+    @keyframes stickerLaunch {
+      0% { opacity: 0; transform: translateY(20px) scale(0.5) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.1) rotate(var(--rot)); }
+    }
+
+    @keyframes ambientFloat {
+      0% { transform: translate3d(0, 26px, 0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translate3d(0, -120px, 0) scale(1.16); opacity: 0; }
+    }
+
+    @keyframes stickerScreensaver {
+      0% {
+        transform: translate3d(36px, 0, 0) rotate(-4deg) scale(0.96);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.96;
+      }
+      50% {
+        transform: translate3d(-10px, -58vh, 0) rotate(6deg) scale(1.04);
+        opacity: 0.98;
+      }
+      92% {
+        opacity: 0.96;
+      }
+      100% {
+        transform: translate3d(-52px, -112vh, 0) rotate(-7deg) scale(0.94);
+        opacity: 0;
+      }
+    }
+
+    @keyframes trailFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--trailX, 0px)), calc(-50% + var(--trailY, -30px))) scale(1.85) rotate(var(--trailRot, 18deg));
+      }
+    }
+
+    .member-popup-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 5, 35, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      animation: screenIn 0.25s ease;
+    }
+
+    .member-popup-overlay.active {
+      display: grid;
+    }
+
+    .member-popup-card {
+      padding: 28px 32px;
+      border-radius: 36px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      border: 2px solid rgba(255,216,111,0.5);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      backdrop-filter: blur(20px);
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      max-width: 360px;
+      width: 90vw;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .member-popup-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 4px solid rgba(255,216,111,0.6);
+      box-shadow: 0 0 0 6px rgba(255,120,197,0.15);
+    }
+
+    .member-popup-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .member-popup-english {
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: 2.4rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(255,216,111,0.5);
+      line-height: 1;
+    }
+
+    .member-popup-spanish {
+      font-size: 1.1rem;
+      color: rgba(255,220,245,0.9);
+      font-weight: 600;
+    }
+
+    .member-popup-name {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .member-popup-hint {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 4px;
+    }
+
+    .hud-compact {
+      padding: clamp(12px, 1.5vw, 16px) !important;
+      align-content: start;
+    }
+
+    .hud-mini-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .hud-mini-stat strong {
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-family: "Chewy", "Georgia", cursive;
+    }
+
+    .hud-sticker {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .hud-kitty-deco {
+      width: 100%;
+      max-width: 120px;
+      object-fit: contain;
+      margin: 0 auto;
+      display: block;
+      opacity: 0.9;
+    }
+
+    .landing-new {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .landing-center {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .landing-text-side {
+      display: grid;
+      gap: 20px;
+      align-content: center;
+    }
+
+    .landing-tagline {
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--pink-candy);
+      margin: 0;
+      text-shadow: 0 0 14px rgba(255,120,197,0.4);
+    }
+
+    .landing-btns {
+      display: grid;
+      gap: 14px;
+      max-width: 400px;
+    }
+
+    .landing-big-btn {
+      min-height: 72px;
+      padding: 16px 28px;
+      border-radius: 28px;
+      font-family: "Chewy", "Georgia", cursive;
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      border: 2px solid;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .landing-big-btn.primary {
+      background: linear-gradient(135deg, rgba(121,241,255,0.3), rgba(79,60,200,0.6));
+      border-color: rgba(121,241,255,0.5);
+      color: #fffef9;
+      box-shadow: 0 12px 30px rgba(79,60,200,0.3);
+    }
+
+    .landing-big-btn.game {
+      background: linear-gradient(135deg, rgba(255,76,176,0.85), rgba(116,45,163,0.9));
+      border-color: rgba(255,120,197,0.5);
+      color: #fffef9;
+      box-shadow: 0 12px 30px rgba(255,53,159,0.35);
+    }
+
+    .landing-big-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(255,53,159,0.4);
+    }
+
+    .landing-kitty-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .landing-main-kitty-big {
+      width: min(460px, 90%);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 50px rgba(255,120,197,0.4));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="stage" aria-live="polite">
+      <div class="sparkle-layer" id="sparkleLayer"></div>
+      <div class="sticker-layer" id="stickerLayer"></div>
+      <div class="burst-layer" id="burstLayer"></div>
+      <div class="toast-layer" id="toastLayer"></div>
+      <div class="cursor-layer" id="cursorLayer">
+        <div class="magic-cursor" id="magicCursor"></div>
+      </div>
+      <div class="member-popup-overlay" id="memberPopup" onclick="closeMemberPopup()">
+        <div class="member-popup-card" id="memberPopupCard" onclick="event.stopPropagation(); speakFocusMember()">
+          <div class="member-popup-photo" id="memberPopupPhoto"></div>
+          <div class="member-popup-english" id="memberPopupEnglish"></div>
+          <div class="member-popup-spanish" id="memberPopupSpanish"></div>
+          <div class="member-popup-name" id="memberPopupName"></div>
+          <div class="member-popup-hint">Toca para escuchar otra vez</div>
+        </div>
+      </div>
+      <header class="top-banner" id="topBanner"></header>
+      <div id="app"></div>
+    </main>
+  </div>
+  <script>
+    const FAMILY_MEMBERS = [
+      { id: "tati", name: "Tati Maria Ester", english: "grandmother", altEnglish: "grandma", sentence: "She is Olivia's grandmother.", roleGroup: "grandparents", image: "imagenes/tati maria ester.png", color: "#ff86c6", pronoun: "she" },
+      { id: "abu", name: "Abu Maria Elisa", english: "grandmother", altEnglish: "grandma", sentence: "She is Olivia's grandmother.", roleGroup: "grandparents", image: "imagenes/abu maria elisa.png", color: "#ffc06d", pronoun: "she" },
+      { id: "tata", name: "Tata Egon", english: "grandfather", altEnglish: "grandpa", sentence: "He is Olivia's grandfather.", roleGroup: "grandparents", image: "imagenes/tata egon.png", color: "#9bd1ff", pronoun: "he" },
+      { id: "mom", name: "Mama", english: "mother", altEnglish: "mom", sentence: "She is Olivia's mother.", roleGroup: "parents", image: "imagenes/mama.png", color: "#ff4fb4", pronoun: "she" },
+      { id: "dad", name: "Papa", english: "father", altEnglish: "dad", sentence: "He is Olivia's father.", roleGroup: "parents", image: "imagenes/papa.png", color: "#9b84ff", pronoun: "he" },
+      { id: "tia-barbara", name: "Tia Barbara", english: "aunt", altEnglish: "", sentence: "She is Olivia's aunt.", roleGroup: "aunts-uncles", image: "imagenes/tia barbara.png", color: "#ff8fd1", pronoun: "she" },
+      { id: "tia-fran", name: "Tia Fran", english: "aunt", altEnglish: "", sentence: "She is Olivia's aunt.", roleGroup: "aunts-uncles", image: "imagenes/tia fran.png", color: "#f7b1ff", pronoun: "she" },
+      { id: "tia-gabita", name: "Tia Gabita", english: "aunt", altEnglish: "", sentence: "She is Olivia's aunt.", roleGroup: "aunts-uncles", image: "imagenes/tia gabita.png", color: "#ff9cb9", pronoun: "she" },
+      { id: "tio-christian", name: "Tio Christian", english: "uncle", altEnglish: "", sentence: "He is Olivia's uncle.", roleGroup: "aunts-uncles", image: "imagenes/tio christian.png", color: "#8dcfff", pronoun: "he" },
+      { id: "tio-nicolas", name: "Tio Nicolas", english: "uncle", altEnglish: "", sentence: "He is Olivia's uncle.", roleGroup: "aunts-uncles", image: "imagenes/tio nicolas.png", color: "#73e1ff", pronoun: "he" },
+      { id: "olivia", name: "Olivia", english: "daughter", altEnglish: "", sentence: "She is Olivia.", roleGroup: "kids", image: "imagenes/Olivia.png", color: "#ffde78", pronoun: "she" },
+      { id: "abi-gabriel", name: "Abi Gabriel", english: "grandfather", altEnglish: "grandpa", sentence: "He is Olivia's grandfather.", roleGroup: "grandparents", image: "imagenes/abi gabriel.png", color: "#92b0ff", pronoun: "he" },
+      { id: "celeste", name: "Prima Celeste", english: "cousin", altEnglish: "", sentence: "She is Olivia's cousin.", roleGroup: "cousins", image: "imagenes/prima celeste.png", color: "#ff7fc8", pronoun: "she" },
+      { id: "vicenta", name: "Prima Vicenta", english: "cousin", altEnglish: "", sentence: "She is Olivia's cousin.", roleGroup: "cousins", image: "imagenes/prima vicenta.png", color: "#ffa7cd", pronoun: "she" },
+      { id: "lucas", name: "Primo Lucas", english: "cousin", altEnglish: "", sentence: "He is Olivia's cousin.", roleGroup: "cousins", image: "imagenes/primo lucas.png", color: "#76d9ff", pronoun: "he" },
+      { id: "luciano", name: "Primo Luciano", english: "cousin", altEnglish: "", sentence: "He is Olivia's cousin.", roleGroup: "cousins", image: "imagenes/primo luciano.png", color: "#7faeff", pronoun: "he" },
+      { id: "benito", name: "Benito", english: "cat", altEnglish: "pet", sentence: "This is Benito. He is a cat.", roleGroup: "pets", image: "imagenes/mascota benito.png", color: "#ffd86f", pronoun: "he" },
+      { id: "chiki", name: "Chiki", english: "dog", altEnglish: "pet", sentence: "This is Chiki. She is a dog.", roleGroup: "pets", image: "imagenes/mascota chiki.png", color: "#ff91be", pronoun: "she" }
+    ];
+
+    const STICKERS = [
+      "carpeta png/png/01.png",
+      "carpeta png/png/06.png",
+      "carpeta png/png/12.png",
+      "carpeta png/png/16.png",
+      "carpeta png/png/24.png",
+      "carpeta png/png/30.png"
+    ];
+
+    const POSITIVE_LINES = ["Amazing!", "Great job!", "You got it!", "Sparkly smart!", "So good!", "Super star!"];
+    const SOFT_LINES = ["Try again!", "Almost there!", "Let's do one more!", "You can do it!"];
+    const MODES = ["photo-word", "word-photo", "true-false", "memory", "listen"];
+    const BACKGROUND_TRACKS = ["hello kitty music.mp3", "hello kitty music 2.mp3"];
+    const SFX_FILES = {
+      success: "clear.mp3",
+      softError: "error.mp3",
+      victory: "winner stage.mp3"
+    };
+
+    const APP = {
+      screen: "landing",
+      playerName: localStorage.getItem("family-show-player-name") || "Olivia",
+      score: Number(localStorage.getItem("family-show-score") || 0),
+      stars: Number(localStorage.getItem("family-show-stars") || 0),
+      correctCount: 0,
+      wrongCount: 0,
+      completedCount: 0,
+      roundLength: 10,
+      currentQuestion: null,
+      currentMode: localStorage.getItem("family-show-last-mode") || "photo-word",
+      sessionQueue: [],
+      familyMembers: FAMILY_MEMBERS.slice(),
+      mapFocusId: FAMILY_MEMBERS[3].id,
+      audioEnabled: false,
+      currentBackgroundTrack: 0,
+      ambienceTimer: null,
+      speechEnabled: "speechSynthesis" in window,
+      feedbackType: "",
+      feedbackText: "Tap the glowing cards and play!",
+      memoryState: null,
+      celebrateWords: []
+    };
+
+    const appRoot = document.getElementById("app");
+    const stage = document.querySelector(".stage");
+    const sparkleLayer = document.getElementById("sparkleLayer");
+    const stickerLayer = document.getElementById("stickerLayer");
+    const burstLayer = document.getElementById("burstLayer");
+    const toastLayer = document.getElementById("toastLayer");
+    const cursorLayer = document.getElementById("cursorLayer");
+    const magicCursor = document.getElementById("magicCursor");
+    const canUseMagicCursor = window.matchMedia("(pointer:fine)").matches;
+    let lastTrailTime = 0;
+
+    function saveBasics() {
+      localStorage.setItem("family-show-player-name", APP.playerName);
+      localStorage.setItem("family-show-score", String(APP.score));
+      localStorage.setItem("family-show-stars", String(APP.stars));
+      localStorage.setItem("family-show-last-mode", String(APP.currentMode));
+    }
+
+    function getDisplayName() {
+      return APP.playerName && APP.playerName.trim() ? APP.playerName.trim() : "Olivia";
+    }
+
+    function shuffle(list) {
+      const clone = [...list];
+      for (let i = clone.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function pickRandom(list, count, excludeId) {
+      return shuffle(list.filter((item) => item.id !== excludeId)).slice(0, count);
+    }
+
+    function getMember(id) {
+      return APP.familyMembers.find((member) => member.id === id);
+    }
+
+    function englishLabel(member) {
+      return member.altEnglish ? `${member.english} / ${member.altEnglish}` : member.english;
+    }
+
+    function fallbackMarkup(label) {
+      return `<div class="frame-fallback">${label}</div>`;
+    }
+
+    function imageFallback(img, label) {
+      img.outerHTML = fallbackMarkup(label);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function photoMarkup(member, frameClass = "photo-frame") {
+      const initials = member.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+      return `
+        <div class="${frameClass}">
+          <img src="${member.image}" alt="${member.name}" loading="lazy" onerror="imageFallback(this, '${initials}')">
+        </div>
+      `;
+    }
+
+    function renderBanner(extraControls = "") {
+      const topBanner = document.getElementById("topBanner");
+      if (!topBanner) return;
+      topBanner.innerHTML = `
+        <div class="banner-brand">
+          <span class="b-star">&#9733;</span>
+          <div>
+            <strong>Family English Show</strong>
+            <span>${getDisplayName()}'s pink practice party</span>
+          </div>
+        </div>
+        <div class="banner-controls">
+          <button class="icon-btn" type="button" onclick="toggleAudio()">${APP.audioEnabled ? "Music On" : "Music Off"}</button>
+          ${extraControls}
+        </div>
+      `;
+    }
+
+    /* Legacy - kept so old references don't crash */
+    function topbarMarkup() { return ""; }
+
+    function render() {
+      if (APP.screen === "map") {
+        renderMap();
+        return;
+      }
+      if (APP.screen === "game") {
+        renderGame();
+        return;
+      }
+      if (APP.screen === "victory") {
+        renderVictory();
+        return;
+      }
+      renderLanding();
+    }
+
+    function renderLanding() {
+      renderBanner(`<div class="pill">Stars <strong>${APP.stars}</strong></div>`);
+      appRoot.innerHTML = `
+        <section class="screen landing-new">
+          <img class="landing-float-sticker left-top" src="carpeta png/png/06.png" alt="" style="--dur:10s; --delay:-1.4s;">
+          <img class="landing-float-sticker left-bottom" src="carpeta png/png/05.png" alt="" style="--dur:11.5s; --delay:-3.1s;">
+          <img class="landing-float-sticker bottom-mid" src="carpeta png/png/03.png" alt="" style="--dur:9.6s; --delay:-2s;">
+          <img class="landing-float-sticker top-mid" src="carpeta png/png/07.png" alt="" style="--dur:8.8s; --delay:-0.8s;">
+          <img class="landing-float-sticker right-top" src="carpeta png/png/08.png" alt="" style="--dur:10.8s; --delay:-2.2s;">
+          <img class="landing-float-sticker right-mid" src="carpeta png/png/09.png" alt="" style="--dur:9.2s; --delay:-1.2s;">
+          <img class="landing-float-sticker right-bottom" src="carpeta png/png/10.png" alt="" style="--dur:12.2s; --delay:-3.8s;">
+          <div class="landing-center">
+            <div class="landing-text-side">
+              <span class="eyebrow">Magic Study Mode</span>
+              <h1 class="hero-title">Olivia's <span class="accent">Family</span><br>English Show</h1>
+              <p class="landing-tagline">Let's play!</p>
+              <div class="landing-btns">
+                <button class="landing-big-btn primary" type="button" onclick="goToMap()">
+                  <span>🗺️</span> FAMILY MAP!
+                </button>
+                <button class="landing-big-btn game" type="button" onclick="startExperience()">
+                  <span>⭐</span> START THE GAME!
+                </button>
+              </div>
+            </div>
+            <div class="landing-kitty-side">
+              <img src="carpeta png/png/12.png" class="landing-main-kitty-big" alt="Hello Kitty">
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function spanishRole(member) {
+      const roleMap = {
+        mother: "Mam\u00e1",
+        father: "Pap\u00e1",
+        grandmother: "Abuela",
+        grandfather: "Abuelo",
+        aunt: "T\u00eda",
+        uncle: "T\u00edo",
+        daughter: "Hija",
+        dog: "Perrita",
+        cat: "Gato",
+        pet: "Mascota"
+      };
+
+      if (member.english === "cousin") {
+        return member.pronoun === "she" ? "Prima" : "Primo";
+      }
+
+      return roleMap[member.english] || member.name;
+    }
+
+    function constellationMembers() {
+      const center = getMember("olivia") || APP.familyMembers[0];
+      const others = APP.familyMembers.filter((member) => member.id !== center.id);
+      const total = others.length;
+      return {
+        center,
+        others: others.map((member, i) => {
+          const angle = ((i * 360) / total - 90) * (Math.PI / 180);
+          const x = (50 + 33 * Math.cos(angle)).toFixed(2) + "%";
+          const y = (50 + 37 * Math.sin(angle)).toFixed(2) + "%";
+          return { member, x, y, size: "88px" };
+        })
+      };
+    }
+
+    function renderMap() {
+      const { center, others } = constellationMembers();
+
+      renderBanner(`
+        <button class="tiny-pill" type="button" onclick="setScreen('landing')">Home</button>
+        <button class="tiny-pill" type="button" onclick="startRound()">Play round</button>
+      `);
+
+      appRoot.innerHTML = `
+        <div class="map-fullscreen">
+          <div class="constellation-board">
+            <svg class="constellation-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              ${others.map((item) => `
+                <line class="constellation-line"
+                  x1="50" y1="50"
+                  x2="${parseFloat(item.x)}" y2="${parseFloat(item.y)}">
+                </line>
+              `).join("")}
+            </svg>
+            <div class="constellation-core-label">${center.name}</div>
+            <div class="constellation-center">
+              <img src="${center.image}" alt="${center.name}" onerror="imageFallback(this, 'O')">
+            </div>
+            ${others.map((item) => {
+              const m = item.member;
+              const english = englishLabel(m);
+              const spanish = spanishRole(m);
+              const isTop = parseFloat(item.y) < 22;
+              return `
+                <button
+                  class="constellation-node ${APP.mapFocusId === m.id ? "active" : ""} ${isTop ? "popup-below" : ""}"
+                  type="button"
+                  style="--x:${item.x}; --y:${item.y}; --size:${item.size}"
+                  onclick="openMemberPopup('${m.id}')"
+                >
+                  <img src="${m.image}" alt="${m.name}" onerror="imageFallback(this, '${m.name.slice(0, 1).toUpperCase()}')">
+                  <div class="node-popup">
+                    <span class="node-popup-english">${english.toUpperCase()}</span>
+                    <span class="node-popup-spanish">${spanish}</span>
+                    <span class="node-popup-name">${m.name}</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGame() {
+      const question = APP.currentQuestion;
+      const progress = APP.roundLength ? Math.min(100, (APP.completedCount / APP.roundLength) * 100) : 0;
+      const helper = {
+        "photo-word": "Pick the right English word.",
+        "word-photo": "Touch the correct family photo.",
+        "true-false": "Read the tiny sentence and choose.",
+        "memory": "Find the matching pairs.",
+        "listen": "Listen and tap the right picture."
+      };
+
+      renderBanner(`
+        <button class="tiny-pill" type="button" onclick="goToMap()">Family map</button>
+        <button class="tiny-pill" type="button" onclick="setScreen('landing')">Home</button>
+      `);
+
+      appRoot.innerHTML = `
+        <section class="screen">
+          <div class="screen-grid game-layout">
+            <aside class="hud-card hud-compact">
+              <div class="hud-mini-stat">
+                <img src="carpeta png/png/24.png" class="hud-sticker" alt="">
+                <strong>${APP.stars}</strong>
+              </div>
+              <div class="hud-mini-stat">
+                <img src="carpeta png/png/16.png" class="hud-sticker" alt="">
+                <strong>${APP.correctCount}</strong>
+              </div>
+              <div class="progress-shell" style="height:12px">
+                <div class="progress-fill" style="width:${progress}%"></div>
+              </div>
+              <div class="mode-pills">${MODES.map((mode) => `<span class="mode-pill ${APP.currentMode === mode ? "active" : ""}" title="${mode}">${mode.replace("-", " ").slice(0,4)}</span>`).join("")}</div>
+              <div class="feedback-banner ${APP.feedbackType}" style="min-height:48px">
+                <span>${APP.feedbackText ? APP.feedbackText.slice(0,30) : "⭐"}</span>
+              </div>
+              <img src="carpeta png/png/01.png" class="hud-kitty-deco" alt="">
+            </aside>
+            <section class="game-card">
+              <div><span class="eyebrow">${modeLabel(APP.currentMode)}</span></div>
+              <div>
+                <h2 class="question-title">${question.title}</h2>
+                <p class="question-subtitle">${question.subtitle || helper[APP.currentMode]}</p>
+              </div>
+              <div class="question-area">${renderQuestionBody(question)}</div>
+              <div class="action-row">
+                ${APP.currentMode === "listen" ? `<button class="secondary-btn" type="button" onclick="repeatCurrentWord()">Listen again</button>` : ""}
+                <button class="secondary-btn" type="button" onclick="nextStep()">Next</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuestionBody(question) {
+      if (question.mode === "photo-word") {
+        return `
+          <div class="question-photo">${photoMarkup(question.member)}</div>
+          <div class="choices-grid">
+            ${question.options.map((option) => `<button class="choice-btn" type="button" onclick="answerPhotoWord('${option}')">${option.toUpperCase()}</button>`).join("")}
+          </div>
+        `;
+      }
+
+      if (question.mode === "word-photo") {
+        return `
+          <p class="big-word">TOUCH THE ${question.word.toUpperCase()}</p>
+          <div class="photo-grid">
+            ${question.options.map((memberId) => {
+              const member = getMember(memberId);
+              return `<button class="photo-choice" type="button" onclick="answerWordPhoto('${member.id}')">${photoMarkup(member, "mini-photo-frame")}<span class="person-name">${member.name}</span></button>`;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (question.mode === "true-false") {
+        return `
+          <div class="sentence-card">
+            <div class="question-photo" style="max-width:280px">${photoMarkup(question.member)}</div>
+            <p class="sentence-text">${question.sentence}</p>
+            <div class="binary-row">
+              <button class="choice-btn tf-true" type="button" onclick="answerTrueFalse(true)">TRUE ✓</button>
+              <button class="choice-btn tf-false" type="button" onclick="answerTrueFalse(false)">FALSE ✗</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (question.mode === "memory") {
+        return `
+          <div class="listen-card">
+            <p class="helper-copy">Match the family photo with the English word.</p>
+            <div class="memory-grid">
+              ${question.cards.map((card) => {
+                const member = getMember(card.memberId);
+                const isRevealed = APP.memoryState.revealed.includes(card.id);
+                const isMatched = APP.memoryState.matched.includes(card.memberId);
+                const back = card.kind === "photo"
+                  ? `<div class="memory-photo-fill"><img src="${member.image}" alt="${member.name}" onerror="imageFallback(this,'${member.name.slice(0,2).toUpperCase()}')"></div>`
+                  : `<div class="memory-word-only">${member.english.toUpperCase()}</div>`;
+                return `
+                  <button class="memory-card ${isRevealed ? "revealed" : ""} ${isMatched ? "matched" : ""}" type="button" onclick="flipMemoryCard('${card.id}')" ${isMatched ? "disabled" : ""}>
+                    <div class="memory-inner">
+                      <div class="memory-front">&#9733;</div>
+                      <div class="memory-back">${back}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (question.mode === "listen") {
+        return `
+          <div class="listen-card">
+            <p class="big-word">Listen and touch!</p>
+            <p class="helper-copy">The browser says one word in English. Tap the correct family member.</p>
+            <button class="primary-btn" type="button" onclick="repeatCurrentWord()">Hear the word</button>
+            <div class="photo-grid">
+              ${question.options.map((memberId) => {
+                const member = getMember(memberId);
+                return `<button class="photo-choice" type="button" onclick="answerListen('${member.id}')">${photoMarkup(member, "mini-photo-frame")}<span class="person-name">${member.name}</span></button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function renderVictory() {
+      const champion = getMember("olivia") || APP.familyMembers[0];
+      const mastered = APP.celebrateWords.length ? APP.celebrateWords : ["mother", "father", "grandmother"];
+      renderBanner(`<button class="tiny-pill" type="button" onclick="setScreen('landing')">Home</button>`);
+      appRoot.innerHTML = `
+        <section class="screen">
+          <div class="screen-grid victory-layout">
+            <article class="victory-card">
+              <span class="eyebrow">Victory Show</span>
+              <h1 class="victory-title">You did amazing,<br>${escapeHtml(getDisplayName())}!</h1>
+              <p class="victory-copy">The round is done, the stars are glowing, and your family words are shining brighter now.</p>
+              <div class="victory-stats">
+                <div class="victory-stat"><strong>${APP.correctCount}</strong><span>Correct</span></div>
+                <div class="victory-stat"><strong>${APP.wrongCount}</strong><span>Try again moments</span></div>
+                <div class="victory-stat"><strong>${APP.stars}</strong><span>Total stars</span></div>
+              </div>
+              <div>
+                <p class="helper-copy">Words practiced</p>
+                <div class="mastered-list">${mastered.map((word) => `<span class="mastered-chip">${word}</span>`).join("")}</div>
+              </div>
+              <div class="action-row">
+                <button class="primary-btn" type="button" onclick="startRound()">Play again</button>
+                <button class="secondary-btn" type="button" onclick="startRound('hard')">Practice hard words</button>
+              </div>
+            </article>
+            <aside class="victory-card">
+              <div class="victory-portrait">
+                <span class="victory-ribbon">SUPER STAR</span>
+                <img src="${champion.image}" alt="${champion.name}" onerror="imageFallback(this, 'OK')">
+              </div>
+              <p class="helper-copy">The app keeps the vibe light and celebratory, even when there are mistakes. The goal is repeat play, not pressure.</p>
+              <div class="feedback-banner success"><span>&#10022;</span><span>${POSITIVE_LINES[Math.floor(Math.random() * POSITIVE_LINES.length)]}</span></div>
+              <div class="action-row">
+                <button class="secondary-btn" type="button" onclick="goToMap()">Visit the family map</button>
+                <button class="secondary-btn" type="button" onclick="toggleAudio()">${APP.audioEnabled ? "Pause music" : "Play music"}</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function startExperience() {
+      APP.playerName = "Olivia";
+      saveBasics();
+      APP.feedbackText = `Welcome, ${getDisplayName()}!`;
+      APP.feedbackType = "success";
+      startRound();
+      setScreen('game');
+      showToast("Show time!", `${getDisplayName()}, let's play the game!`);
+      warmAudio();
+    }
+
+    function goToMap() {
+      APP.screen = "map";
+      render();
+    }
+
+    function setScreen(screen) {
+      APP.screen = screen;
+      render();
+    }
+
+    function focusFamilyMember(id, shouldSpeak = false) {
+      APP.mapFocusId = id;
+      const member = getMember(id);
+      APP.feedbackType = "success";
+      APP.feedbackText = `${member.name} = ${englishLabel(member)}`;
+      renderMap();
+      if (shouldSpeak) {
+        speakWord(member.english);
+        createBurst(window.innerWidth * 0.4, window.innerHeight * 0.42, member.color);
+        launchSticker();
+      }
+    }
+
+    function startRound(modePreference = "mixed") {
+      APP.correctCount = 0;
+      APP.wrongCount = 0;
+      APP.completedCount = 0;
+      APP.feedbackType = "";
+      APP.feedbackText = "Let's play!";
+      APP.celebrateWords = [];
+      APP.sessionQueue = buildRoundQueue(modePreference);
+      APP.screen = "game";
+      APP.memoryState = null;
+      nextStep(true);
+      warmAudio();
+    }
+
+    function buildRoundQueue(modePreference) {
+      const baseModes = modePreference === "hard"
+        ? ["photo-word", "word-photo", "listen", "true-false", "photo-word", "word-photo", "listen", "memory", "true-false", "photo-word"]
+        : ["photo-word", "word-photo", "true-false", "memory", "listen", "photo-word", "word-photo", "true-false", "listen", "photo-word"];
+      return shuffle(baseModes);
+    }
+
+    function nextStep(initial = false) {
+      if (!initial && APP.currentMode === "memory" && APP.memoryState && APP.memoryState.matched.length < 4) {
+        return;
+      }
+      if (APP.completedCount >= APP.roundLength) {
+        endRound();
+        return;
+      }
+      APP.currentMode = APP.sessionQueue.shift() || MODES[Math.floor(Math.random() * MODES.length)];
+      APP.currentQuestion = generateQuestion(APP.currentMode);
+      APP.feedbackType = "";
+      APP.feedbackText = "Tap the answer that feels right!";
+      saveBasics();
+      renderGame();
+      if (APP.currentMode === "listen") {
+        setTimeout(() => repeatCurrentWord(), 400);
+      }
+    }
+
+    function generateQuestion(mode) {
+      const member = shuffle(APP.familyMembers)[0];
+
+      if (mode === "photo-word") {
+        const options = shuffle([member.english, ...pickRandom(APP.familyMembers, 2, member.id).map((item) => item.english)].filter((value, index, array) => array.indexOf(value) === index)).slice(0, 3);
+        return { mode, member, answer: member.english, title: "Who is this?", subtitle: "Pick the matching English word.", options };
+      }
+
+      if (mode === "word-photo") {
+        const options = shuffle([member.id, ...pickRandom(APP.familyMembers, 2, member.id).map((item) => item.id)]);
+        return { mode, member, word: member.english, answer: member.id, title: `Touch the ${member.english}`, subtitle: "Choose the correct photo.", options };
+      }
+
+      if (mode === "true-false") {
+        const isTrue = Math.random() > 0.45;
+        const wrongMember = pickRandom(APP.familyMembers, 1, member.id)[0];
+        const shownSentence = isTrue ? member.sentence : wrongMember.sentence.replace(/Olivia/g, "Olivia");
+        return { mode, member, answer: isTrue, title: "True or false?", subtitle: "Look, read, and choose fast.", sentence: shownSentence };
+      }
+
+      if (mode === "memory") {
+        const selected = shuffle(APP.familyMembers).slice(0, 4);
+        const cards = shuffle(selected.flatMap((item) => ([
+          { id: `${item.id}-photo`, memberId: item.id, kind: "photo" },
+          { id: `${item.id}-word`, memberId: item.id, kind: "word" }
+        ])));
+        APP.memoryState = { cards, revealed: [], matched: [], locked: false };
+        return { mode, title: "Memory sparkle", subtitle: "Find the photo and word pairs.", cards };
+      }
+
+      const listenOptions = shuffle([member.id, ...pickRandom(APP.familyMembers, 2, member.id).map((item) => item.id)]);
+      return { mode: "listen", member, word: member.english, answer: member.id, title: "Listen and choose", subtitle: "Hear the word, then tap the picture.", options: listenOptions };
+    }
+
+    function markButtons(selector, selectedWord, answerWord) {
+      document.querySelectorAll(selector).forEach((button) => {
+        const label = button.textContent.trim().toLowerCase();
+        if (label === answerWord.toLowerCase()) {
+          button.classList.add("correct");
+        } else if (label === selectedWord.toLowerCase()) {
+          button.classList.add("wrong");
+        }
+        button.disabled = true;
+      });
+    }
+
+    function markPhotoButtons(selectedId, answerId) {
+      document.querySelectorAll(".photo-choice").forEach((button) => {
+        const onclick = button.getAttribute("onclick") || "";
+        if (onclick.includes(`'${answerId}'`)) {
+          button.classList.add("correct");
+        } else if (onclick.includes(`'${selectedId}'`)) {
+          button.classList.add("wrong");
+        }
+        button.disabled = true;
+      });
+    }
+
+    function markBinaryButtons(selectedValue, answerValue) {
+      document.querySelectorAll(".binary-row .choice-btn").forEach((button) => {
+        const isTrueButton = button.textContent.includes("TRUE");
+        if (isTrueButton === answerValue) {
+          button.classList.add("correct");
+        } else if (isTrueButton === selectedValue) {
+          button.classList.add("wrong");
+        }
+        button.disabled = true;
+      });
+    }
+
+    function handleResult(correct, word) {
+      if (correct) {
+        APP.correctCount += 1;
+        APP.stars += 3;
+        APP.score += 10;
+        APP.feedbackType = "success";
+        APP.feedbackText = `${POSITIVE_LINES[Math.floor(Math.random() * POSITIVE_LINES.length)]} ${word.toUpperCase()}!`;
+        APP.celebrateWords.push(word);
+        playTone("success");
+        launchSticker();
+        createBurst(window.innerWidth * 0.62, window.innerHeight * 0.5, "#ffd86f");
+        showToast("Great job!", `${getDisplayName()} found ${word}.`);
+      } else {
+        APP.wrongCount += 1;
+        APP.feedbackType = "error";
+        APP.feedbackText = SOFT_LINES[Math.floor(Math.random() * SOFT_LINES.length)];
+        playTone("softError");
+        showToast("Try again!", `${word.toUpperCase()} — you can do it!`);
+        // Re-render same question after a short pause so user gets another try
+        setTimeout(() => renderGame(), 1200);
+        return;
+      }
+
+      APP.completedCount += 1;
+      saveBasics();
+
+      if (APP.completedCount >= APP.roundLength) {
+        setTimeout(endRound, 900);
+        return;
+      }
+      setTimeout(() => nextStep(), 900);
+    }
+
+    function answerPhotoWord(word) {
+      const correct = word === APP.currentQuestion.answer;
+      markButtons(".choice-btn", word, APP.currentQuestion.answer);
+      handleResult(correct, APP.currentQuestion.member.english);
+    }
+
+    function answerWordPhoto(memberId) {
+      const correct = memberId === APP.currentQuestion.answer;
+      markPhotoButtons(memberId, APP.currentQuestion.answer);
+      handleResult(correct, APP.currentQuestion.word);
+    }
+
+    function answerTrueFalse(value) {
+      const correct = value === APP.currentQuestion.answer;
+      markBinaryButtons(value, APP.currentQuestion.answer);
+      handleResult(correct, APP.currentQuestion.member.english);
+    }
+
+    function answerListen(memberId) {
+      const correct = memberId === APP.currentQuestion.answer;
+      markPhotoButtons(memberId, APP.currentQuestion.answer);
+      handleResult(correct, APP.currentQuestion.word);
+    }
+
+    function flipMemoryCard(cardId) {
+      if (!APP.memoryState || APP.memoryState.locked) return;
+      if (APP.memoryState.revealed.includes(cardId)) return;
+
+      APP.memoryState.revealed.push(cardId);
+      renderGame();
+
+      if (APP.memoryState.revealed.length < 2) {
+        playTone("tap");
+        return;
+      }
+
+      APP.memoryState.locked = true;
+      const [firstId, secondId] = APP.memoryState.revealed;
+      const first = APP.memoryState.cards.find((card) => card.id === firstId);
+      const second = APP.memoryState.cards.find((card) => card.id === secondId);
+
+      if (first.memberId === second.memberId && first.kind !== second.kind) {
+        APP.memoryState.matched.push(first.memberId);
+        APP.memoryState.revealed = [];
+        APP.memoryState.locked = false;
+        APP.feedbackType = "success";
+        APP.feedbackText = `Lovely match! ${getMember(first.memberId).english.toUpperCase()}.`;
+        APP.stars += 2;
+        APP.score += 6;
+        playTone("success");
+        launchSticker();
+        saveBasics();
+        renderGame();
+        if (APP.memoryState.matched.length === 4) {
+          APP.correctCount += 1;
+          APP.completedCount += 1;
+          APP.celebrateWords.push(...APP.memoryState.matched.map((id) => getMember(id).english));
+          setTimeout(() => nextStep(), 850);
+        }
+        return;
+      }
+
+      playTone("softError");
+      APP.feedbackType = "error";
+      APP.feedbackText = "Oops, flip again!";
+      renderGame();
+      setTimeout(() => {
+        APP.memoryState.revealed = [];
+        APP.memoryState.locked = false;
+        renderGame();
+      }, 800);
+    }
+
+    function repeatCurrentWord() {
+      if (!APP.currentQuestion || APP.currentQuestion.mode !== "listen") return;
+      speakWord(APP.currentQuestion.word);
+      createBurst(window.innerWidth * 0.58, window.innerHeight * 0.42, "#79f1ff");
+    }
+
+    function endRound() {
+      APP.screen = "victory";
+      APP.feedbackType = "success";
+      APP.feedbackText = "Round complete!";
+      APP.celebrateWords = [...new Set(APP.celebrateWords)].slice(0, 8);
+      playTone("victory");
+      rainConfetti();
+      renderVictory();
+      showToast("Victory!", `${getDisplayName()} finished the round with ${APP.correctCount} correct answers.`);
+      saveBasics();
+    }
+
+    function modeLabel(mode) {
+      const labels = {
+        "photo-word": "Photo -> Word",
+        "word-photo": "Word -> Photo",
+        "true-false": "True / False",
+        "memory": "Memory",
+        "listen": "Listen & Choose"
+      };
+      return labels[mode] || mode;
+    }
+
+    function showToast(title, text) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `<div style="font-size:1.5rem">&#10022;</div><div><strong>${title}</strong><span>${text}</span></div>`;
+      toastLayer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-10px)";
+      }, 1700);
+      setTimeout(() => toast.remove(), 2100);
+    }
+
+    function createBurst(x, y, color = "#ffd86f") {
+      for (let i = 0; i < 12; i += 1) {
+        const dot = document.createElement("span");
+        dot.className = "burst";
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.background = i % 2 ? color : i % 3 ? "#ff78c5" : "#79f1ff";
+        dot.style.setProperty("--tx", `${Math.cos((Math.PI * 2 * i) / 12) * (40 + Math.random() * 46)}px`);
+        dot.style.setProperty("--ty", `${Math.sin((Math.PI * 2 * i) / 12) * (40 + Math.random() * 46)}px`);
+        burstLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 750);
+      }
+    }
+
+    function launchSticker() {
+      const sticker = document.createElement("img");
+      sticker.className = "sticker-float";
+      sticker.src = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+      sticker.alt = "";
+      sticker.style.left = `${18 + Math.random() * 70}%`;
+      sticker.style.bottom = "12%";
+      sticker.style.setProperty("--x", `${-70 + Math.random() * 140}px`);
+      sticker.style.setProperty("--y", `${-160 - Math.random() * 80}px`);
+      sticker.style.setProperty("--rot", `${-25 + Math.random() * 50}deg`);
+      stickerLayer.appendChild(sticker);
+      setTimeout(() => sticker.remove(), 1400);
+    }
+
+    function spawnAmbientSparkles() {
+      if (APP.ambienceTimer) clearInterval(APP.ambienceTimer);
+      APP.ambienceTimer = setInterval(() => {
+        if (document.hidden) return;
+        const sparkle = document.createElement("span");
+        sparkle.className = "ambient-sparkle";
+        sparkle.style.left = `${Math.random() * 96}%`;
+        sparkle.style.bottom = `${5 + Math.random() * 30}%`;
+        sparkle.style.animationDuration = `${8 + Math.random() * 7}s`;
+        sparkleLayer.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 15000);
+      }, 520);
+    }
+
+    function rainConfetti() {
+      for (let i = 0; i < 28; i += 1) {
+        setTimeout(() => {
+          launchSticker();
+          createBurst(window.innerWidth * (0.12 + Math.random() * 0.76), 120 + Math.random() * 120, i % 2 ? "#ff78c5" : "#ffd86f");
+        }, i * 60);
+      }
+    }
+
+    let backgroundAudio = null;
+    const sfxPlayers = {};
+
+    function warmAudio() {
+      buildAudioSystem();
+    }
+
+    function playTone(key) {
+      buildAudioSystem();
+      const player = sfxPlayers[key];
+      if (!player) return;
+      try {
+        player.currentTime = 0;
+        player.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function buildAudioSystem() {
+      if (!backgroundAudio) {
+        backgroundAudio = new Audio(BACKGROUND_TRACKS[APP.currentBackgroundTrack]);
+        backgroundAudio.preload = "auto";
+        backgroundAudio.volume = 0.34;
+        backgroundAudio.addEventListener("ended", playNextBackgroundTrack);
+      }
+
+      Object.entries(SFX_FILES).forEach(([key, file]) => {
+        if (!sfxPlayers[key]) {
+          const audio = new Audio(file);
+          audio.preload = "auto";
+          audio.volume = key === "victory" ? 0.5 : 0.62;
+          sfxPlayers[key] = audio;
+        }
+      });
+    }
+
+    function syncBackgroundSource() {
+      buildAudioSystem();
+      const nextSrc = BACKGROUND_TRACKS[APP.currentBackgroundTrack];
+      if (!backgroundAudio.src.endsWith(encodeURI(nextSrc)) && !backgroundAudio.src.endsWith(nextSrc.replace(/ /g, "%20"))) {
+        backgroundAudio.src = nextSrc;
+      }
+    }
+
+    function playBackgroundTrack() {
+      if (!APP.audioEnabled) return;
+      syncBackgroundSource();
+      backgroundAudio.currentTime = 0;
+      const playPromise = backgroundAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
+    }
+
+    function playNextBackgroundTrack() {
+      APP.currentBackgroundTrack = (APP.currentBackgroundTrack + 1) % BACKGROUND_TRACKS.length;
+      buildAudioSystem();
+      syncBackgroundSource();
+      const playPromise = backgroundAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
+    }
+
+    function toggleAudio() {
+      APP.audioEnabled = !APP.audioEnabled;
+      if (APP.audioEnabled) {
+        buildAudioSystem();
+        syncBackgroundSource();
+        const p = backgroundAudio.play();
+        if (p !== undefined) p.catch(() => {});
+      } else {
+        if (backgroundAudio) backgroundAudio.pause();
+      }
+      renderBanner();
+    }
+
+    function speakWord(word) {
+      if (!APP.speechEnabled || !word) return;
+      try {
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = "en-US";
+        utter.rate = 0.88;
+        utter.pitch = 1.1;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+      } catch (e) {
+        // speech not available
+      }
+    }
+
+    function openMemberPopup(memberId) {
+      const member = getMember(memberId);
+      if (!member) return;
+      APP.mapFocusId = memberId;
+
+      const overlay = document.getElementById("memberPopup");
+      const photoEl = document.getElementById("memberPopupPhoto");
+      const englishEl = document.getElementById("memberPopupEnglish");
+      const spanishEl = document.getElementById("memberPopupSpanish");
+      const nameEl = document.getElementById("memberPopupName");
+
+      if (!overlay) return;
+
+      const spanishRoleLabel = spanishRole(member.english) || member.english;
+
+      photoEl.innerHTML = member.image
+        ? `<img src="${member.image}" alt="${member.name}" onerror="this.style.display='none'">`
+        : `<div class="popup-fallback">${member.name.slice(0,2).toUpperCase()}</div>`;
+
+      englishEl.textContent = englishLabel(member).toUpperCase();
+      spanishEl.textContent = spanishRoleLabel;
+      nameEl.textContent = member.name;
+
+      overlay.classList.add("active");
+      speakFocusMember();
+    }
+
+    function closeMemberPopup() {
+      const overlay = document.getElementById("memberPopup");
+      if (overlay) overlay.classList.remove("active");
+      speechSynthesis.cancel();
+    }
+
+    function speakFocusMember() {
+      const member = getMember(APP.mapFocusId);
+      if (!member) return;
+      speakWord(englishLabel(member));
+    }
+
+    function bindMagicCursor() {
+      if (!canUseMagicCursor) return;
+      document.addEventListener("mousemove", (e) => {
+        const rect = cursorLayer.getBoundingClientRect();
+        magicCursor.style.left = (e.clientX - rect.left) + "px";
+        magicCursor.style.top  = (e.clientY - rect.top)  + "px";
+        magicCursor.style.opacity = "1";
+
+        const now = Date.now();
+        if (now - lastTrailTime < 40) return;
+        lastTrailTime = now;
+
+        const trail = document.createElement("span");
+        trail.className = "cursor-trail";
+        trail.style.left = (e.clientX - rect.left) + "px";
+        trail.style.top  = (e.clientY - rect.top)  + "px";
+        cursorLayer.appendChild(trail);
+        setTimeout(() => trail.remove(), 700);
+      });
+
+      document.addEventListener("mouseleave", () => {
+        magicCursor.style.opacity = "0";
+      });
+    }
+
+    // ── Initialise ──────────────────────────────────────────────────────────
+    spawnAmbientSparkles();
+    bindMagicCursor();
+    render();
+  </script>
+</body>
+</html>
